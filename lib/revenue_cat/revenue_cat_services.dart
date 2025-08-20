@@ -5,8 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 class PurchaseApi {
-  final revenueCatAndroidApiKey = "goog_sNAkvDYRQUXPbNvUuKdgwFcHyZB";
-  final revenueCatiOSApiKey = "";
+  final revenueCatAndroidApiKey = "your-android-key";
+  final revenueCatiOSApiKey = "your-ios-key";
 
   Future<void> initPlatformState() async {
     await Purchases.setLogLevel(LogLevel.debug);
@@ -15,7 +15,8 @@ class PurchaseApi {
       configuration = PurchasesConfiguration(revenueCatAndroidApiKey)
         ..appUserID = "merolagani-test";
     } else if (Platform.isIOS) {
-      configuration = PurchasesConfiguration(revenueCatiOSApiKey);
+      configuration = PurchasesConfiguration(revenueCatiOSApiKey)
+        ..appUserID = "merolagani-test-ios";
     }
     await Purchases.configure(configuration!);
   }
@@ -26,6 +27,7 @@ class PurchaseApi {
       final products = await Purchases.getProducts(
         [
           "com.merolagani.portfolio",
+          "1month",
         ],
         productCategory: ProductCategory.subscription,
       );
