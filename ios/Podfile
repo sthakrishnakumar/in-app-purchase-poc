@@ -1,5 +1,7 @@
 # Uncomment this line to define a global platform for your project
 platform :ios, '13.0'
+use_frameworks!
+use_modular_headers!
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
@@ -32,6 +34,7 @@ target 'Runner' do
   use_modular_headers!
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+  
   target 'RunnerTests' do
     inherit! :search_paths
   end
@@ -40,5 +43,12 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
+    
+    target.build_configurations.each do |config|
+      # Disable bitcode to avoid Xcode null check crash
+      config.build_settings['ENABLE_BITCODE'] = 'NO'
+      # Optimize Swift compilation for release builds
+      config.build_settings['SWIFT_OPTIMIZATION_LEVEL'] = '-Owholemodule'
+    end
   end
 end
